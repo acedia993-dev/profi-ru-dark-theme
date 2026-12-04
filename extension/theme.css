@@ -1,0 +1,272 @@
+/* Map the site's recurring surface colours once so dynamically inserted panels
+   and text use the same palette as their original light-theme counterparts. */
+@media screen and (forced-colors: none) {
+  :root[data-profi-palette][data-darkreader-mode="dynamic"] {
+    --darkreader-background-ffffff: var(--pd-card) !important;
+    --darkreader-background-f4f5fb: var(--pd-page) !important;
+    --darkreader-background-f3f4fa: var(--pd-page) !important;
+    --darkreader-background-e8e8f4: var(--pd-raised) !important;
+    --darkreader-background-eff0f6: var(--pd-raised) !important;
+    --darkreader-background-dde0eb: var(--pd-line) !important;
+    --darkreader-border-e8e8f4: var(--pd-line) !important;
+    --darkreader-border-dde0eb: var(--pd-line) !important;
+    --darkreader-text-181818: var(--pd-text) !important;
+    --darkreader-text-141c25: var(--pd-text) !important;
+    --darkreader-text-838398: var(--pd-muted) !important;
+    --darkreader-text-7e8287: var(--pd-muted) !important;
+  }
+
+  :root[data-profi-palette] {
+    --uikit-color-backgroundPrimary: var(--pd-card) !important;
+    --uikit-color-backgroundSecondary: var(--pd-page) !important;
+    --uikit-color-backgroundElevated: var(--pd-raised) !important;
+    --uikit-color-borderPrimary: var(--pd-control-line) !important;
+    --uikit-color-borderSecondary: var(--pd-line) !important;
+    --uikit-color-textPrimary: var(--pd-text) !important;
+    --uikit-color-textSecondary: var(--pd-muted) !important;
+    --uikit-color-textHint: var(--pd-muted) !important;
+    --uikit-color-textInvertedPrimary: var(--pd-on-accent) !important;
+    --uikit-color-controlPrimary: var(--pd-accent) !important;
+    --uikit-color-controlPrimaryBrand: var(--pd-accent) !important;
+    --uikit-color-controlPrimaryHover: var(--pd-accent-hover) !important;
+    --uikit-color-controlPrimaryBrandHover: var(--pd-accent-hover) !important;
+    --uikit-color-controlPrimaryPressed: var(--pd-accent-hover) !important;
+    --uikit-color-controlPrimaryBrandPressed: var(--pd-accent-hover) !important;
+    --uikit-color-controlSecondary: var(--pd-raised) !important;
+    --uikit-color-controlToggle: var(--pd-accent) !important;
+    --uikit-color-focusRing: var(--pd-link) !important;
+    --uikit-color-controlSecondaryHover: var(--pd-line) !important;
+    --uikit-color-controlSecondaryPressed: var(--pd-line) !important;
+    --uikit-color-controlTertiaryHover: var(--pd-raised) !important;
+    --uikit-color-controlTertiaryPressed: var(--pd-raised) !important;
+    --uikit-color-decorBrand: var(--pd-accent) !important;
+    --uikit-color-accentBlue: var(--pd-accent) !important;
+    --uikit-color-accentBlueText: var(--pd-link) !important;
+    --uikit-color-accentBlueBackground: var(--pd-raised) !important;
+    --uikit-color-productStandardAccent: var(--pd-accent) !important;
+    --uikit-color-productStandardAccentLight: var(--pd-accent-hover) !important;
+    --uikit-color-productStandardBackground: var(--pd-raised) !important;
+  }
+
+  /* The adaptive stylesheet creates separate aliases for each use of a UIKit
+     colour. A background token is also used to draw borders in profile dialogs. */
+  :root[data-profi-palette][data-darkreader-mode="dynamic"] {
+    --darkreader-border--uikit-color-backgroundSecondary: var(--pd-line) !important;
+    --darkreader-border--uikit-color-borderSecondary: var(--pd-line) !important;
+    --darkreader-border--uikit-color-borderPrimary: var(--pd-control-line) !important;
+    --darkreader-bg--uikit-color-borderSecondary: var(--pd-line) !important;
+    --darkreader-bg--uikit-color-backgroundPrimary: var(--pd-card) !important;
+    --darkreader-bg--uikit-color-backgroundSecondary: var(--pd-page) !important;
+    --darkreader-bg--uikit-color-backgroundElevated: var(--pd-raised) !important;
+    --darkreader-bg--uikit-color-controlPrimary: var(--pd-accent) !important;
+    --darkreader-bg--uikit-color-controlPrimaryBrand: var(--pd-accent) !important;
+    --darkreader-bg--uikit-color-controlPrimaryHover: var(--pd-accent-hover) !important;
+    --darkreader-bg--uikit-color-controlPrimaryPressed: var(--pd-accent-hover) !important;
+    --darkreader-text--uikit-color-textInvertedPrimary: var(--pd-on-accent) !important;
+    --darkreader-text--uikit-color-textPrimary: var(--pd-text) !important;
+    --darkreader-text--uikit-color-textSecondary: var(--pd-muted) !important;
+    --darkreader-text--uikit-color-accentBlue: var(--pd-accent) !important;
+    --darkreader-text-0087c6: var(--pd-link) !important;
+    --darkreader-text-617ef8: var(--pd-link) !important;
+    --darkreader-text-0000ee: var(--pd-link) !important;
+    --darkreader-text-fa2a48: var(--pd-link) !important;
+    --darkreader-border-f4f5fb: var(--pd-line) !important;
+  }
+}
+
+/* Pointer-initiated autofocus also reaches closures and form controls that
+   Chromium considers :focus-visible. A real keyboard action restores focus rings. */
+@layer profi-input {
+  @media screen and (forced-colors: none) {
+    :root[data-profi-input="pointer"] {
+      --uikit-focus-ring: none !important;
+      --uikit-focus-ringInverted: none !important;
+      --uikit-focus-ringWidth: 0px !important;
+    }
+
+    :root[data-profi-input="pointer"] *,
+    :root[data-profi-input="pointer"] *::before,
+    :root[data-profi-input="pointer"] *::after {
+      -webkit-tap-highlight-color: transparent !important;
+    }
+
+    :root[data-profi-input="pointer"] :is(:focus-within, :active),
+    :root[data-profi-input="pointer"] :is(:focus-within, :active)::before,
+    :root[data-profi-input="pointer"] :is(:focus-within, :active)::after {
+      outline: none !important;
+    }
+
+    :root[data-profi-input="pointer"] :where(a, button, [role="button"], [tabindex], .uikit-focus-contrast):is(:focus, :active),
+    :root[data-profi-input="pointer"] :where([data-testid$="_order-snippet"], .uikit-focus-contrast):focus-within {
+      box-shadow: none !important;
+    }
+
+    :root[data-profi-input="keyboard"] :focus-visible {
+      outline: 2px solid var(--pd-accent) !important;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* UIKit paints these controls on their wrappers. The input itself is transparent. */
+@media screen and (forced-colors: none) {
+  :root[data-profi-palette][data-darkreader-mode="dynamic"] :is(
+    span[role="checkbox"], span[role="radio"], span[role="switcher"]
+  ):has(> input:enabled:not(:checked)),
+  :root[data-profi-palette][data-darkreader-mode="dynamic"] .wKDdVo[data-is-disabled="false"][data-is-selected="false"] {
+    background-color: var(--pd-raised) !important;
+    box-shadow: inset 0 0 0 2px var(--pd-control-line) !important;
+  }
+
+  :root[data-profi-palette][data-darkreader-mode="dynamic"] :is(
+    span[role="checkbox"], span[role="radio"], span[role="switcher"]
+  ):has(> input:enabled:checked),
+  :root[data-profi-palette][data-darkreader-mode="dynamic"] .wKDdVo[data-is-disabled="false"][data-is-selected="true"] {
+    background-color: var(--pd-accent) !important;
+  }
+
+  :root[data-profi-palette][data-darkreader-mode="dynamic"] span[role="checkbox"]:has(> input:enabled:checked) > svg {
+    color: var(--pd-on-accent) !important;
+  }
+
+  :root[data-profi-palette][data-darkreader-mode="dynamic"] span[role="radio"]:has(> input:enabled:checked)::before {
+    background-color: var(--pd-on-accent) !important;
+  }
+
+  :root[data-profi-palette][data-darkreader-mode="dynamic"] span[role="switcher"]:has(> input:enabled:checked),
+  :root[data-profi-palette][data-darkreader-mode="dynamic"] .wKDdVo[data-is-disabled="false"][data-is-selected="true"] {
+    background-color: var(--pd-switch-track) !important;
+    box-shadow: inset 0 0 0 1px var(--pd-accent) !important;
+  }
+
+  :root[data-profi-palette] span[role="switcher"]:has(> input)::before,
+  :root[data-profi-palette] .wKDdVo > .VVCvFB {
+    background-color: white !important;
+  }
+
+  :root[data-profi-input="keyboard"][data-darkreader-mode="dynamic"] :is(
+    span[role="checkbox"], span[role="radio"], span[role="switcher"]
+  ):has(> input:focus-visible) {
+    outline: 2px solid var(--pd-link) !important;
+    outline-offset: 3px;
+  }
+}
+
+/* Keep the two inks of the empty-chat illustration distinct on the dark panel. */
+@media screen and (forced-colors: none) {
+  :root[data-profi-palette] .QVaeGn > svg :is([fill="#000" i], [fill="black" i], [fill="#181818" i]) {
+    fill: var(--pd-text) !important;
+  }
+
+  :root[data-profi-palette] .QVaeGn > svg :is([fill="#fff" i], [fill="white" i]) {
+    fill: var(--pd-card) !important;
+  }
+}
+
+/* The Stories SDK mounts a transparent iframe in this container. */
+@media screen and (forced-colors: none) {
+  :root[data-profi-palette] :is(
+    #IAS_CONTAINER_ID, #IAS_CONTAINER_ID > iframe, div:has(> #IAS_CONTAINER_ID:only-child)
+  ) {
+    background-color: var(--pd-card) !important;
+  }
+}
+
+/* Map the older UI components onto the site's current dark palette. */
+@media screen and (forced-colors: none) {
+  :root[data-profi-dark] {
+    color-scheme: dark;
+    color: var(--uikit-color-textPrimary, #f2f2f5);
+    background-color: var(--uikit-color-backgroundPrimary, #252529);
+
+    --ui-bg-default: var(--uikit-color-backgroundPrimary, #252529);
+    --ui-bg-primary: var(--ui-bg-default);
+    --ui-bg-light: var(--uikit-color-backgroundSecondary, #141416);
+    --ui-bg-lightState: var(--uikit-color-backgroundElevated, #35353b);
+    --ui-color-text: var(--uikit-color-textPrimary, #f2f2f5);
+    --ui-color-text-muted: var(--uikit-color-textSecondary, #aaaab6);
+    --ui-color-text-disabled: var(--uikit-color-textHint, #8f8f99);
+    --ui-color-disabled: var(--uikit-color-textDisabled, #606072);
+    --ui-color-link: var(--pd-link);
+
+    --ui-color-primary: var(--pd-accent);
+    --ui-color-primaryState: var(--pd-accent-hover);
+    --ui-color-primaryInverse: var(--uikit-color-textInvertedPrimary, #1d1d20);
+    --ui-color-primaryInverseState: var(--uikit-color-textInvertedPrimary, #1d1d20);
+    --ui-color-secondary: var(--uikit-color-controlPrimary, #e8e9f0);
+    --ui-color-secondaryState: var(--uikit-color-controlPrimaryHover, #d8dbe8);
+    --ui-color-secondaryInverse: var(--uikit-color-textInvertedPrimary, #1d1d20);
+    --ui-color-secondaryInverseState: var(--uikit-color-textInvertedSecondary, #4b4b53);
+    --ui-color-light: var(--uikit-color-backgroundElevated, #35353b);
+    --ui-color-lightState: var(--uikit-color-borderSecondary, #4b4b53);
+    --ui-color-lightInverse: var(--ui-color-text);
+    --ui-color-lightInverseState: var(--ui-color-text-muted);
+    --ui-color-brand: var(--pd-accent);
+    --ui-color-danger: var(--uikit-color-errorText, #ff8798);
+    --ui-color-warning: var(--uikit-color-warningText, #ffcd69);
+    --ui-color-success: var(--uikit-color-successText, #66d8a2);
+    --ui-border-color: var(--uikit-color-borderSecondary, #4b4b53);
+    --ui-border-color-secondary: var(--uikit-color-borderPrimary, #84848e);
+    --ui-table-bg: var(--ui-color-light);
+    --ui-color-shadow: #0e0e10;
+    --ui-box-shadow: 0 5px 30px rgb(0 0 0 / 35%);
+    --ui-link-shadow: inset 0 -1px var(--ui-border-color-secondary);
+    --ui-link-shadowState: inset 0 -1px var(--ui-color-brand);
+  }
+
+  :root[data-profi-dark] :focus-visible {
+    outline: 2px solid var(--uikit-color-focusRing, #a9bafd);
+    outline-offset: 2px;
+  }
+
+  :root[data-profi-dark] [data-shmid="how_it_works_step_frame"] {
+    background-color: var(--uikit-color-backgroundElevated, #35353b) !important;
+  }
+
+  /* The app banner uses a fixed charcoal illustration and a darken-blended QR code. */
+  :root[data-profi-dark] [data-shmid="getAppLink"] [class*="BaseText_color-white__"] {
+    color: #f2f2f5;
+  }
+
+  :root[data-profi-dark] [data-shmid="getAppLink"] [class*="AppLinks_qr-wrapper__"] {
+    background-color: #fff;
+  }
+}
+
+/* The specialist sign-in page mixes native dark controls with a legacy shell. */
+@media screen and (forced-colors: none) {
+  :root[data-profi-dark] #content :has(> .layout-header .header-logo[href="/backoffice/"]) {
+    background-color: var(--uikit-color-backgroundSecondary, #141416);
+  }
+
+  :root[data-profi-dark] .layout-header:has(.header-logo[href="/backoffice/"]),
+  :root[data-profi-dark] .layout-footer_auth > div:has(img[src*="/appIcon."]) {
+    background-color: var(--uikit-color-backgroundPrimary, #252529);
+  }
+
+  :root[data-profi-dark] .header-logo img[src$="/logo_black.svg"] {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  :root[data-profi-dark] .layout-footer_auth img[src*="/appQRCode."] {
+    background-color: white;
+  }
+
+  :root[data-profi-dark] .layout-footer_auth > div:has(.global-link) :is(div, .global-link),
+  :root[data-profi-dark] .layout-footer_auth img[src*="/appQRCode."] + div {
+    color: var(--uikit-color-textSecondary, #aaaab6);
+  }
+
+  :root[data-profi-dark] p:has(a[href$="/privacy-policy/#kuki"]),
+  :root[data-profi-dark] p > a[href$="/privacy-policy/#kuki"] {
+    color: var(--uikit-color-textPrimary, #f2f2f5);
+  }
+}
+
+/* The selected chat icon has three white cutouts in a solid speech bubble. */
+@media screen and (forced-colors: none) {
+  :root[data-profi-palette][data-darkreader-mode="dynamic"] .layout-header__navbar
+    a[href*="/backoffice/r.php"] svg circle[fill="#fff" i] {
+    fill: var(--pd-on-accent) !important;
+  }
+}

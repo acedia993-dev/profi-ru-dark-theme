@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Тёмная тема для Профи.ру</title>
+    <link rel="stylesheet" href="popup.css">
+    <script defer src="palette.js"></script>
+    <script defer src="popup.js"></script>
+  </head>
+  <body>
+    <main>
+      <form>
+        <fieldset id="settings" disabled>
+          <label class="header" for="theme">
+            <img class="moon" src="icons/48.png" width="42" height="42" alt="">
+            <span class="titles">
+              <span id="site" lang="en">profi.ru</span>
+              <span id="name">Тёмная тема</span>
+            </span>
+            <input id="theme" name="enabled" type="checkbox" role="switch" aria-labelledby="name" aria-describedby="site">
+          </label>
+          <fieldset class="palette-group">
+            <legend>Акцент</legend>
+            <span id="selection" aria-hidden="true"></span>
+            <div class="swatches"></div>
+          </fieldset>
+          <label class="tint-setting" for="tint">
+            Цветной фон
+            <input id="tint" name="tinted" type="checkbox" role="switch">
+          </label>
+        </fieldset>
+      </form>
+      <p id="error" role="alert"></p>
+    </main>
+    <footer><a href="https://t.me/acedia993" target="_blank" rel="noopener noreferrer" lang="en">made by acedia993</a></footer>
+  </body>
+</html>

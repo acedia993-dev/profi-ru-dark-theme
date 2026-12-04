@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Как расширение «Профи.ру — тёмная тема» использует стили страниц и хранит настройки. Контакт автора acedia993.">
+  <title>Конфиденциальность · Профи.ру — тёмная тема</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #faf9f7; --text: #232325; --secondary: #525661; --line: #d7d9de; --link: #294c9e; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #191a1d; --text: #f3f2ef; --secondary: #bdc0c9; --line: #3d4149; --link: #adcbff; }
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+    body { max-width: 760px; margin: auto; padding: 46px 24px; }
+    header, section + section, footer { border-top: 1px solid var(--line); padding-top: 20px; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 18px; }
+    nav { display: flex; flex-wrap: wrap; gap: 16px; }
+    h1, h2, h3 { line-height: 1.18; letter-spacing: -.025em; overflow-wrap: anywhere; }
+    h1, .translation { font-size: clamp(1.65rem, 6vw, 3.15rem); margin: 40px 0 8px; }
+    h2, h3 { font-size: 1.33rem; margin: 27px 0 5px; }
+    p { margin: 7px 0 14px; }
+    .date, header, footer { color: var(--secondary); font-size: .92rem; }
+    section { margin-bottom: 36px; }
+    section[id], footer[id] { scroll-margin-top: 20px; }
+    a { color: var(--link); text-underline-offset: .17em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    code { font-size: .91em; overflow-wrap: anywhere; }
+    @media (max-width: 430px) { body { padding: 30px 18px; } }
+    @media print { body { padding: 0; } nav { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Профи.ру — тёмная тема</strong>
+    <nav aria-label="Разделы"><a href="#english" lang="en">English</a><a href="#support">Контакт</a></nav>
+  </header>
+  <main>
+    <section id="russian" aria-labelledby="heading-ru">
+      <h1 id="heading-ru">Конфиденциальность</h1>
+      <p class="date">Версия 1.3.0 · Обновлено <time datetime="2026-12-04">4 декабря 2026 года</time></p>
+      <p>«Профи.ру — тёмная тема» — независимое расширение автора acedia993. Оно меняет оформление страниц на profi.ru и его поддоменах. Для самого расширения учётная запись не нужна.</p>
+      <h2>Что обрабатывается в открытой вкладке</h2>
+      <p>Чтобы применить цвета, расширение проверяет путь текущей страницы, структуру элементов, их стили и адреса ресурсов оформления. Эти операции выполняются в браузере, в том числе в подходящих встроенных блоках сайта. Для показа клавиатурного фокуса расширение запоминает в памяти вкладки, чем вы пользовались в последний раз — указателем или навигационной клавишей. Введённый текст и история нажатий не записываются.</p>
+      <p>Расширение не собирает переписку, сведения о заказах, пароли или платёжные данные и не отправляет их автору. Оно не ведёт историю посещений и не содержит аналитики.</p>
+      <h2>Какие данные сохраняются</h2>
+      <p>В локальном хранилище расширения (<code>chrome.storage.local</code>) сохраняются три настройки — включена ли тема, какой акцент выбран и включён ли оттенок фона. Их можно изменить в меню со значком луны. Они сохраняются до изменения или удаления расширения.</p>
+      <p>Для оформления отдельных страниц встроенный модуль Dark Reader может временно сохранять в сеансе сайта технический кэш ресурсов, например адрес и содержимое таблицы стилей. Этот кэш удаляется при очистке данных сайта.</p>
+      <h2>Сетевые запросы и передача данных</h2>
+      <p>Для применения темы браузер может запросить ресурсы оформления по адресам, указанным самой страницей, в том числе на серверах доставки файлов сайта. Собственного сервера для сбора данных у расширения нет. Автор не получает настройки или содержимое вкладок, не продаёт эти данные и не использует их для рекламы или оценки кредитоспособности.</p>
+      <p>Ссылка на автора открывает Telegram только по вашему нажатию. Если вы напишете в поддержку, автор получит то, что вы сами отправите через Telegram.</p>
+      <p>Использование данных, доступных через API браузера, соответствует правилам Chrome Web Store о пользовательских данных, включая ограничения Limited Use. <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Правила Chrome Web Store</a></p>
+    </section>
+    <section lang="en" id="english" aria-labelledby="heading-en">
+      <h2 class="translation" id="heading-en">Privacy policy</h2>
+      <p class="date">Version 1.3.0 · Updated <time datetime="2026-12-04">4 December 2026</time></p>
+      <p>Dark Mode for Profi.ru is an independent extension by acedia993. It changes the appearance of profi.ru and its subdomains. The extension requires no account of its own.</p>
+      <h3>Processing in the current tab</h3>
+      <p>To apply the theme, the extension uses the current page path, elements, styles and presentation resource URLs. This processing takes place in the browser, including on matching embedded pages. To display keyboard focus, it keeps the most recent input type (pointer or navigation key) in tab memory. It does not record typed text or a history of input events.</p>
+      <p>The extension does not collect conversations, order details, passwords or payment information or send them to the developer. It keeps no browsing history and includes no analytics.</p>
+      <h3>Storage and retention</h3>
+      <p>The browser's local extension storage (<code>chrome.storage.local</code>) keeps the theme switch, selected accent and background tint preference. You can change them in the moon popup. Preferences persist until changed or the extension is removed.</p>
+      <p>On some pages the bundled Dark Reader engine may temporarily cache presentation resources in the site's session storage, such as a stylesheet URL and its CSS text. Clearing the site's data removes this cache.</p>
+      <h3>Network requests and disclosure</h3>
+      <p>To apply the theme, the browser may request presentation resources from URLs referenced by the page, including the site's content delivery hosts. The extension has no data collection server. The developer does not receive preferences or page contents and does not sell them or use them for advertising or credit decisions.</p>
+      <p>The author link opens Telegram only when selected. If you send a support message, the developer receives what you choose to share through Telegram.</p>
+      <p>Use of information made available through browser APIs follows the Chrome Web Store User Data Policy, including its Limited Use requirements. <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store Limited Use policy</a></p>
+    </section>
+  </main>
+  <footer id="support">
+    <h2>Связаться с автором <span lang="en">/ Support</span></h2>
+    <p>Вопросы о расширении и конфиденциальности · <span lang="en">Extension and privacy questions</span> · <a href="https://t.me/acedia993" rel="noreferrer">Telegram @acedia993</a></p>
+  </footer>
+</body>
+</html>

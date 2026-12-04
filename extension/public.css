@@ -1,0 +1,89 @@
+/* Specialist profiles use separate desktop and mobile layouts. */
+@media screen and (forced-colors: none) {
+  :root[data-profi-palette] footer[class*="Footer_"] {
+    background-color: var(--pd-card) !important;
+    color: var(--pd-text) !important;
+  }
+  :root[data-profi-palette] footer[class*="Footer_"] :is(a, [class*="SocialLinks_link"]) {
+    color: var(--pd-link) !important;
+  }
+  :root[data-profi-palette] footer[class*="Footer_"] [class*="SocialLinks_link"] path {
+    fill: currentColor !important;
+  }
+  :root[data-profi-palette] :is(header, footer) img[src*="/logo_red."] { filter: brightness(0) invert(0.94) !important; }
+  :root[data-profi-palette] [class*="RateStars_star_filled"] { color: var(--pd-accent) !important; }
+  :root[data-profi-palette] :is([class*="RateStars_star_filled"], svg[class*="RateStars_spark"]) path {
+    fill: var(--pd-accent) !important;
+  }
+  :root[data-profi-palette] [class*="RateTooltip_tooltipContent"] {
+    background-color: var(--pd-raised) !important;
+    color: var(--pd-text) !important;
+  }
+  :root[data-profi-palette] [class*="Modal_modalOverlay_visible"] { background-color: rgb(0 0 0 / 52%) !important; }
+  :root[data-profi-palette] img[src$="/profile/hiddenProfile.png"] { filter: invert(1) grayscale(1) !important; mix-blend-mode: screen; }
+
+  @scope (:root[data-profi-palette]:has(#fullProfile, [class*="ProfileContent_mobile_"])) {
+    body, #__next > [data-version], header {
+      background-color: var(--pd-page) !important;
+      color: var(--pd-text) !important;
+    }
+
+    [class*="Profile_desktop_content__"], [data-version="mobile"] main,
+    [class*="ProfileContent_mobile_"][class*="Space_withShadow__"], footer {
+      background-color: var(--pd-card) !important;
+      color: var(--pd-text) !important;
+    }
+
+    [class*="ProfileContent_mobile_"][class*="Space_bg-light__"],
+    [class*="NavMenu_active__"], [class*="NavMenu_item__"]:hover,
+    [class*="Tag_tag__"], [class*="Button_design-white__"] {
+      background-color: var(--pd-raised) !important;
+      color: var(--pd-text) !important;
+    }
+
+    [class*="BaseText_color-default__"], [class*="common_color-secondary__"],
+    [class*="HeaderButton_button__"], [class*="Button_design-transparent__"] {
+      color: var(--pd-text) !important;
+    }
+
+    [class*="BaseText_color-muted__"], [data-shmid="footer_copyright"] {
+      color: var(--pd-muted) !important;
+    }
+
+    footer a, [class*="Link_underlined__"], [class*="Button_design-link__"] {
+      color: var(--pd-link) !important;
+    }
+
+    [class*="Button_design-primary__"], [class*="Tag_current__"] {
+      color: var(--pd-on-accent) !important;
+      background-color: var(--pd-accent) !important;
+      border-color: var(--pd-accent) !important;
+    }
+
+    [class*="Tag_current__"] span,
+    [class*="Button_design-primary__"] [class*="Button_content__"] {
+      color: var(--pd-on-accent) !important;
+    }
+
+    [class*="Button_design-primary__"]:hover, [class*="Tag_current__"]:hover {
+      background-color: var(--pd-accent-hover) !important;
+      border-color: var(--pd-accent-hover) !important;
+    }
+
+    [class*="Histogram_line__"] { background-color: var(--pd-line) !important; }
+    /* Put the quiet zone around the canvas to retain its native display size. */
+    footer div:has(> canvas[class*="QRCode_code__"]) {
+      padding: 14px;
+      align-self: center;
+      background-color: #fff !important;
+    }
+
+    footer canvas[class*="QRCode_code__"] {
+      display: block;
+      mix-blend-mode: normal !important;
+      background-color: #fff !important;
+      image-rendering: pixelated;
+    }
+    :focus-visible { outline: 2px solid var(--pd-link) !important; outline-offset: 2px; }
+  }
+}

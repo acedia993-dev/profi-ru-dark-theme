@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Профи.ру — тёмная тема",
+  "version": "1.3.0",
+  "description": "Тёмная палитра для страниц Профи.ру с переключателем на панели браузера.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Тёмная тема для Профи.ру",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.profi.ru/*"],
+      "css": ["theme.css", "backoffice.css", "chats.css", "public.css"],
+      "js": ["vendor/darkreader.js", "palette.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

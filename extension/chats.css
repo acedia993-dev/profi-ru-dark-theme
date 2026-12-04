@@ -1,0 +1,139 @@
+@media screen and (forced-colors: none) {
+  /* The chat widget has separate bubble variants for the sender, recipient and service. */
+  :root[data-profi-palette] .cw_8dHoUd.cw_iCsdtF {
+    background-color: var(--pd-outgoing) !important;
+  }
+
+  :root[data-profi-palette] .cw_8dHoUd.cw_cO7-r- {
+    background-color: var(--pd-incoming) !important;
+  }
+
+  :root[data-profi-palette] .cw_8dHoUd.cw_GK6qZJ {
+    background-color: var(--pd-card) !important;
+    box-shadow: inset 0 0 0 1px var(--pd-line) !important;
+  }
+
+  :root[data-profi-palette] .cw_8dHoUd,
+  :root[data-profi-palette] .cw_BFgZYK :is([data-text], [data-color]) {
+    color: var(--pd-text) !important;
+  }
+
+  :root[data-profi-palette] :is(.cw_BFgZYK :is(a, [role="link"]), .znjMr4 a[href^="tel:" i]) {
+    color: var(--pd-link) !important;
+    box-shadow: none !important;
+    text-decoration: underline !important;
+    text-underline-offset: 0.15em;
+  }
+
+  :root[data-profi-palette] :is(.cw_BFgZYK :is(a, [role="link"]), .znjMr4 a[href^="tel:" i])
+    :is(span, [data-text], [data-color]) {
+    color: var(--pd-link) !important;
+  }
+
+  :root[data-profi-palette] .cw_KsECmV,
+  :root[data-profi-palette] .cw_NZJpw9 :is(span, svg) {
+    color: var(--pd-muted) !important;
+  }
+
+  :root[data-profi-palette] .cw_NZJpw9 svg.cw_IZuacA {
+    color: var(--pd-accent) !important;
+  }
+
+  :root[data-profi-palette] aside .NZR35q [stroke="#617ef8" i] {
+    stroke: var(--pd-accent) !important;
+  }
+  :root[data-profi-palette] aside .NZR35q [stroke="#838398" i] {
+    stroke: var(--pd-muted) !important;
+  }
+
+  :root[data-profi-palette] .cw_Yhbwmw .cw_WECclj {
+    background-color: var(--pd-accent) !important;
+    color: var(--pd-on-accent) !important;
+  }
+  :root[data-profi-palette] .cw_Yhbwmw .cw_WECclj:is(:hover, :active) {
+    background-color: var(--pd-accent-hover) !important;
+  }
+  :root[data-profi-palette] .cw_WECclj [role="img"] { background-color: currentColor !important; }
+  :root[data-profi-palette] .cw_Yhbwmw .cw_nM3M6L { background-color: var(--pd-accent) !important; }
+  :root[data-profi-palette] .cw_Yhbwmw .cw_Y9rdZv {
+    background-color: color-mix(in srgb, var(--pd-accent) 46%, var(--pd-outgoing)) !important;
+  }
+  :root[data-profi-palette] .cw_Yhbwmw .cw_wbvLx6 { color: var(--pd-link) !important; }
+
+  :root[data-profi-palette] .cw_ixQncP > .cw_eUCKuE {
+    background-color: var(--pd-card) !important;
+    color: var(--pd-muted) !important;
+  }
+
+  /* The composer uses UIKit buttons. The read-all dialog still uses the older controls. */
+  :root[data-profi-palette] .cw_apVPDO :is(button.C2qqyN, [data-theme="Black"][type="button"]),
+  :root[data-profi-palette]:has([data-testid="my_orders_chat_search_input"])
+    [role="dialog"] .Fsxtmy [type="button"][data-theme="Black"] {
+    background-color: var(--pd-accent) !important;
+    color: var(--pd-on-accent) !important;
+  }
+
+  :root[data-profi-palette] .cw_apVPDO :is(button.C2qqyN, [data-theme="Black"][type="button"]):not(:disabled):is(:hover, :active),
+  :root[data-profi-palette]:has([data-testid="my_orders_chat_search_input"])
+    [role="dialog"] .Fsxtmy [type="button"][data-theme="Black"]:is(:hover, :active) {
+    background-color: var(--pd-accent-hover) !important;
+  }
+
+  :root[data-profi-palette] .znjMr4 .ereqfG [data-theme="Secondary"],
+  :root[data-profi-palette]:has([data-testid="my_orders_chat_search_input"])
+    [role="dialog"] .Fsxtmy [type="button"][data-theme="Secondary"] {
+    background-color: var(--pd-raised) !important;
+    color: var(--pd-text) !important;
+  }
+
+  /* The read-all SVG includes an opaque 24px white square behind the glyph. */
+  :root[data-profi-palette] .PYSJDR .xTEJ9G > svg {
+    fill: var(--pd-muted) !important;
+  }
+
+  :root[data-profi-palette] .PYSJDR .xTEJ9G:hover > svg {
+    fill: var(--pd-accent-hover) !important;
+  }
+
+  :root[data-profi-palette] .PYSJDR .xTEJ9G > svg > path[d="M0 0h24v24H0z"] {
+    fill: transparent !important;
+  }
+
+  /* Keep the loading rows visible without sweeping a white stripe over the list. */
+  :root[data-profi-palette] aside.To9boD .j03cIs {
+    background-color: var(--pd-card) !important;
+  }
+
+  :root[data-profi-palette] aside.To9boD .j03cIs::after {
+    content: none !important;
+    animation: none !important;
+    background-image: none !important;
+  }
+
+  :root[data-profi-palette] aside.To9boD .uikit-skeleton::after {
+    background-color: var(--pd-raised) !important;
+  }
+
+  /* The chat tab bar positions one sliding underline after the tab buttons. */
+  :root[data-profi-palette] [data-testid^="my_orders_chat_"][data-tab-id] {
+    color: var(--pd-muted) !important;
+  }
+
+  :root[data-profi-palette] [data-testid^="my_orders_chat_"][data-is-active="true"] {
+    color: var(--pd-text) !important;
+  }
+
+  :root[data-profi-palette] [data-testid^="my_orders_chat_"][data-tab-id]:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-profi-palette] [data-testid^="my_orders_chat_"][data-tab-id]:focus-visible {
+    outline: 2px solid var(--pd-accent) !important;
+    outline-offset: -3px;
+  }
+
+  :root[data-profi-palette] .J4BWUj > .if4cDr {
+    background-color: var(--pd-accent) !important;
+  }
+}
